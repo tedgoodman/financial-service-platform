@@ -11,8 +11,17 @@ public class CryptoWallet : Wallet
         return AssetCode.ToString();
     }
 
-    internal CryptoWallet(Account account, CryptoAsset asset) : base(account)
+    private CryptoWallet(Account account, CryptoAsset asset) : base(account)
     {
         AssetCode = asset;
+    }
+
+    public static CryptoWallet Open(Account account, CryptoAsset asset)
+    {
+        ArgumentNullException.ThrowIfNull(account);
+
+        var wallet = new CryptoWallet(account, asset);
+        account.AttachWallet(wallet);
+        return wallet;
     }
 }

@@ -11,8 +11,17 @@ public class FiatWallet : Wallet
         return CurrencyCode.ToString();
     }
 
-    internal FiatWallet(Account account, CurrencyCode currency) : base(account)
+    private FiatWallet(Account account, CurrencyCode currency) : base(account)
     {
         CurrencyCode = currency;
+    }
+
+    public static FiatWallet Open(Account account, CurrencyCode currency)
+    {
+        ArgumentNullException.ThrowIfNull(account);
+
+        var wallet = new FiatWallet(account, currency);
+        account.AttachWallet(wallet);
+        return wallet;
     }
 }

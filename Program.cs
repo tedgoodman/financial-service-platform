@@ -3,7 +3,7 @@ using FinancialServicesPlatform.Domain.Entities;
 using FinancialServicesPlatform.Domain.Enums;
 
 var accountService = new AccountService();
-var walletService = new WalletService(accountService);
+var walletService = new WalletService();
 
 var clientOne = new Client(
     "giddyteddy",
